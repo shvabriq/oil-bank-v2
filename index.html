@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OIL BANK — Детейлинг Студия Челябинск</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:    #080808;
+  --black2:   #0d0d0d;
+  --black3:   #111;
+  --charcoal: #181818;
+  --dark:     #1f1f1f;
+  --mid:      #2c2c2c;
+  --border:   #2a2a2a;
+  --muted:    #555;
+  --sub:      #777;
+  --dim:      #aaa;
+  --white:    #f5f5f5;
+  --red:      #f2c230;
+  --red-dark: #c79a12;
+  --red-glow: rgba(242,194,48,0.15);
+  --on-accent: #14120a; /* тёмный текст на жёлтом фоне */
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--red); }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px; padding: 0 48px;
+  background: rgba(8,8,8,0.97);
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.3s;
+}
+nav.scrolled { border-bottom-color: var(--red); }
+
+.nav-logo {
+  display: flex; align-items: center; gap: 0;
+  text-decoration: none;
+}
+.logo-mark {
+  width: 42px; height: 42px;
+  display: block; object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(242,194,48,0.4), 0 0 14px rgba(242,194,48,0.25);
+  flex-shrink: 0;
+}
+.logo-wordmark {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700; font-size: 28px;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--white);
+  padding-left: 14px;
+  line-height: 1;
+}
+.logo-wordmark em { font-style: normal; color: var(--red); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 40px; list-style: none;
+}
+.nav-links a {
+  text-decoration: none; color: var(--sub);
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px; font-weight: 500; letter-spacing: 3px;
+  text-transform: uppercase; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-book {
+  background: var(--red); color: var(--on-accent) !important;
+  padding: 10px 28px; font-weight: 700 !important;
+  transition: background 0.2s !important;
+}
+.nav-book:hover { background: var(--red-dark) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 720px;
+  min-height: 100vh;
+  position: relative; display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 130px;
+  overflow: hidden;
+}
+
+/* Diagonal split background */
+.hero-bg {
+  position: absolute; inset: 0;
+  background: var(--black) url('storefront.jpg') center 30%/cover no-repeat;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 80% at 70% 50%, rgba(242,194,48,0.10) 0%, transparent 65%),
+    linear-gradient(160deg, rgba(8,8,8,0.94) 0%, rgba(10,10,10,0.88) 45%, rgba(8,8,8,0.97) 100%);
+}
+
+/* Extra bottom darkening so hero copy stays readable over the photo */
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(5,5,5,0.92) 0%, rgba(5,5,5,0.55) 38%, rgba(5,5,5,0.15) 65%, transparent 100%);
+}
+
+/* Scan-line texture */
+.hero-scan {
+  position: absolute; inset: 0; z-index: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(255,255,255,0.008) 3px,
+    rgba(255,255,255,0.008) 4px
+  );
+  pointer-events: none;
+}
+
+/* Giant diagonal red slash — the signature element */
+.hero-slash {
+  position: absolute;
+  top: -10%; right: 15%;
+  width: 6px; height: 130%;
+  background: var(--red);
+  transform: rotate(-12deg);
+  transform-origin: top center;
+  opacity: 0.7;
+  z-index: 1;
+}
+.hero-slash::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -16px;
+  width: 3px; height: 100%;
+  background: var(--red);
+  opacity: 0.3;
+}
+.hero-slash::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 20px;
+  width: 2px; height: 100%;
+  background: var(--red);
+  opacity: 0.15;
+}
+
+/* Abstract chassis wireframe */
+.hero-art {
+  position: absolute;
+  right: 60px; bottom: 120px;
+  width: 580px; height: 260px;
+  opacity: 0.06; z-index: 1;
+}
+.hero-art svg { width: 100%; height: 100%; }
+
+.hero-content {
+  position: relative; z-index: 10;
+  padding: 0 60px 80px;
+  max-width: 900px;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-bottom: 24px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 12px; font-weight: 600; letter-spacing: 5px;
+  text-transform: uppercase; color: var(--red);
+}
+.hero-tag::before {
+  content: '';
+  display: block; width: 28px; height: 2px;
+  background: var(--red);
+}
+
+.hero-h1 {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(56px, 8.2vw, 116px);
+  line-height: 0.92;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 36px;
+}
+.hero-h1 .ln-red { color: white; }
+.hero-h1 .ln-out {
+  -webkit-text-stroke: 2px rgba(255,255,255,0.18);
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: 17px; line-height: 1.75;
+  color: var(--sub); font-weight: 400;
+  max-width: 460px; margin-bottom: 52px;
+}
+
+.hero-actions {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.btn-red {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--red); color: var(--on-accent);
+  text-decoration: none; font-family: 'Oswald', sans-serif;
+  font-size: 13px; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; padding: 18px 40px;
+  transition: background 0.2s, transform 0.15s;
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%);
+}
+.btn-red:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+.btn-line {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent; color: var(--dim);
+  text-decoration: none; font-family: 'Oswald', sans-serif;
+  font-size: 13px; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-line:hover { color: var(--white); border-color: var(--white); }
+
+/* Bottom stats bar */
+.hero-bar {
+  position: relative; z-index: 10;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border);
+  margin-top: 56px;
+}
+.hbar-item {
+  padding: 22px 32px;
+  border-right: 1px solid var(--border);
+  background: rgba(8,8,8,0.9);
+}
+.hbar-item:last-child { border-right: none; }
+.hbar-num {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700; font-size: 42px; line-height: 1;
+  color: var(--red); letter-spacing: 1px;
+}
+.hbar-lbl {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--muted); margin-top: 4px;
+}
+
+/* ── TICKER ── */
+.ticker {
+  background: var(--red); overflow: hidden; padding: 12px 0;
+  position: relative;
+}
+.ticker-track {
+  display: flex; gap: 0; animation: tick 26s linear infinite;
+  width: max-content; white-space: nowrap;
+}
+.ticker-item {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600; font-size: 13px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--on-accent);
+  padding: 0 48px; display: flex; align-items: center; gap: 48px;
+}
+.ticker-item::after { content: '//'; opacity: 0.5; font-size: 10px; }
+@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── SHARED SECTION ── */
+.sec { padding: 120px 60px; }
+.sec-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 5px;
+  text-transform: uppercase; color: var(--red);
+  margin-bottom: 18px;
+}
+.sec-eyebrow::before {
+  content: ''; display: block; width: 20px; height: 2px; background: var(--red);
+}
+.sec-title {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(44px, 6vw, 84px);
+  line-height: 0.92; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--white);
+  margin-bottom: 20px;
+}
+.sec-sub {
+  font-size: 17px; line-height: 1.7; color: var(--sub);
+  font-weight: 400; max-width: 560px;
+}
+
+/* ── SERVICES ── */
+.services { background: var(--black2); }
+
+.services-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 64px;
+}
+
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+}
+
+.svc {
+  background: var(--charcoal); padding: 48px 38px;
+  position: relative; overflow: hidden;
+  transition: background 0.25s;
+  cursor: default;
+}
+.svc::after {
+  content: '';
+  position: absolute; left: 0; bottom: 0; right: 0; height: 3px;
+  background: var(--red);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.svc:hover { background: var(--dark); }
+.svc:hover::after { transform: scaleX(1); }
+
+.svc-num {
+  font-family: 'Oswald', sans-serif; font-weight: 700;
+  font-size: 72px; line-height: 1;
+  color: rgba(242,194,48,0.08);
+  margin-bottom: 16px; letter-spacing: -1px;
+  transition: color 0.3s;
+}
+.svc:hover .svc-num { color: rgba(242,194,48,0.18); }
+
+.svc-icon {
+  width: 44px; height: 44px; margin-bottom: 18px; color: var(--red);
+}
+.svc-name {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600; font-size: 20px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--white); margin-bottom: 12px;
+}
+.svc-desc {
+  font-size: 15px; line-height: 1.7; color: var(--sub);
+  font-weight: 400; margin-bottom: 28px;
+}
+.svc-price {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700; font-size: 30px; letter-spacing: 1px;
+  color: var(--red);
+}
+.svc-price small {
+  font-family: 'Barlow', sans-serif; font-size: 11px;
+  font-weight: 400; color: var(--muted); letter-spacing: 1px; margin-left: 6px;
+}
+.svc.featured {
+  background: #130a0a;
+  border: 1px solid rgba(242,194,48,0.25);
+}
+
+/* ── ABOUT / WORKSHOP ── */
+.about {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  min-height: 640px;
+}
+.about-visual {
+  background: var(--charcoal);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 500px;
+}
+.about-photo {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  filter: saturate(0.9) contrast(1.05);
+}
+.about-photo::after { content: none; }
+/* Тёмная виньетка над фото, чтобы значок "2014" и общий стиль читались хорошо */
+.about-visual::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8,8,8,0.15) 0%, rgba(8,8,8,0.05) 40%, rgba(8,8,8,0.55) 100%);
+  pointer-events: none;
+}
+
+.about-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(242,194,48,0.05) 0%, transparent 70%);
+}
+.about-diag {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    -45deg, transparent, transparent 38px,
+    rgba(255,255,255,0.012) 38px, rgba(255,255,255,0.012) 39px
+  );
+}
+
+.about-badge {
+  position: absolute; top: 32px; right: 32px;
+  width: 96px; height: 96px; border-radius: 50%;
+  border: 1px solid rgba(242,194,48,0.4);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+.about-badge .bn {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700; font-size: 26px; line-height: 1; color: var(--red); letter-spacing: 0.5px;
+}
+.about-badge .bl {
+  font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 2px;
+}
+
+.about-content {
+  background: var(--black2); padding: 80px 64px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.about-lead {
+  margin-top: 26px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600; font-size: 15px; letter-spacing: 0.5px;
+  text-transform: uppercase; color: var(--red); line-height: 1.5;
+  border-left: 2px solid var(--red); padding-left: 16px;
+}
+.about-points {
+  margin-top: 30px; list-style: none;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.about-points li {
+  display: flex; align-items: flex-start; gap: 14px;
+  font-size: 15px; color: var(--dim); line-height: 1.6;
+}
+.about-points li::before {
+  content: '';
+  display: block; width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23f2c230'%3E%3Cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* ── PROCESS ── */
+.process { background: #0b0b0b; }
+.process-head { text-align: center; margin-bottom: 80px; }
+.process-head .sec-sub { margin: 0 auto; text-align: center; }
+
+.process-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  position: relative;
+}
+.process-grid::before {
+  content: '';
+  position: absolute;
+  top: 34px; left: 12%; right: 12%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--red) 30%, var(--red) 70%, transparent);
+  opacity: 0.25;
+}
+.pstep { text-align: center; padding: 0 28px; }
+.pstep-icon {
+  width: 68px; height: 68px;
+  border: 1px solid rgba(242,194,48,0.35);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 28px;
+  background: #0b0b0b; position: relative; z-index: 1;
+  transition: border-color 0.3s, background 0.3s;
+}
+.pstep-icon:hover { background: rgba(242,194,48,0.08); border-color: var(--red); }
+.pstep-icon svg { width: 28px; height: 28px; color: var(--red); }
+.pstep-title {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600; font-size: 15px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--white); margin-bottom: 10px;
+}
+.pstep-desc { font-size: 15px; line-height: 1.7; color: var(--sub); font-weight: 400; }
+
+/* ── GALLERY ── */
+.gallery { background: var(--black); }
+.gallery-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 48px;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 290px 290px;
+  gap: 4px;
+}
+.gitem {
+  position: relative; overflow: hidden;
+  background: var(--charcoal); cursor: pointer;
+}
+.gitem.tall { grid-row: span 2; }
+.gitem-inner {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px;
+  transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.gitem:hover .gitem-inner { transform: scale(1.04); }
+.gitem-ring {
+  width: 72px; height: 72px; border-radius: 50%;
+  border: 1px solid rgba(242,194,48,0.35);
+  display: flex; align-items: center; justify-content: center;
+}
+.gitem-ring svg { width: 32px; height: 32px; color: rgba(242,194,48,0.5); }
+.gitem-tag {
+  font-family: 'Oswald', sans-serif;
+  font-size: 10px; font-weight: 600; letter-spacing: 4px;
+  text-transform: uppercase; color: rgba(242,194,48,0.4);
+}
+/* Colored panel backgrounds */
+.gp1 { background: linear-gradient(135deg, #151010, #1c1313, #151010); }
+.gp2 { background: linear-gradient(135deg, #111, #1a1a1a); }
+.gp3 { background: linear-gradient(135deg, #131313, #1c1c1c); }
+.gp4 { background: linear-gradient(135deg, #101010, #191919); }
+.gp5 { background: linear-gradient(135deg, #121212, #1b1b1b); }
+
+.gitem-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 20px 22px;
+  background: linear-gradient(to top, rgba(0,0,0,0.88), transparent);
+  display: flex; justify-content: space-between; align-items: flex-end;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.gitem:hover .gitem-label { opacity: 1; transform: translateY(0); }
+.gl-name {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600; font-size: 14px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--white);
+}
+.gl-srv {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--red);
+}
+
+/* ── CTA BAND ── */
+.cta-band {
+  background: var(--charcoal);
+  border-top: 2px solid var(--red);
+  padding: 80px 60px;
+  display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  position: relative; overflow: hidden;
+}
+.cta-band::before {
+  content: 'ЗАПИСАТЬСЯ';
+  position: absolute;
+  right: -40px; top: 50%; transform: translateY(-50%);
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700; font-size: 180px; line-height: 1;
+  color: rgba(242,194,48,0.06); letter-spacing: -2px;
+  white-space: nowrap; pointer-events: none;
+}
+.cta-text { position: relative; z-index: 1; }
+.cta-title {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700; font-size: clamp(42px, 6vw, 80px);
+  line-height: 0.92; letter-spacing: 1px; text-transform: uppercase;
+  color: #fff; margin-bottom: 16px;
+}
+.cta-text p {
+  font-size: 16px; color: rgba(255,255,255,0.75);
+  font-weight: 300; line-height: 1.7; max-width: 480px;
+}
+.cta-actions {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 14px; flex-shrink: 0;
+}
+.cta-phone {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700; font-size: 48px; letter-spacing: 1px;
+  color: var(--red); text-decoration: none; line-height: 1;
+  transition: opacity 0.2s;
+}
+.cta-phone:hover { opacity: 0.8; }
+.btn-white {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--red); color: var(--on-accent);
+  text-decoration: none; font-family: 'Oswald', sans-serif;
+  font-size: 12px; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; padding: 16px 36px;
+  transition: background 0.2s, transform 0.15s;
+  clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
+}
+.btn-white:hover { background: var(--red-dark); transform: translateY(-2px); }
+.btn-outline-white {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.8); text-decoration: none;
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.35);
+  padding-bottom: 4px; transition: color 0.2s, border-color 0.2s;
+}
+.btn-outline-white:hover { color: #fff; border-color: #fff; }
+
+/* ── CONTACTS ── */
+.contacts { background: var(--black2); }
+.contacts-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 72px;
+}
+.cgroup { margin-bottom: 38px; }
+.cgroup-lbl {
+  font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 10px;
+}
+.cgroup-val {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 500; font-size: 22px; letter-spacing: 0.5px;
+  color: var(--white); text-decoration: none; display: block;
+  line-height: 1.4; transition: color 0.2s;
+}
+.cgroup-val:hover { color: var(--red); }
+
+.sched { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; }
+.sched-row {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--charcoal); padding: 13px 18px;
+}
+.sched-day { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--sub); }
+.sched-time { font-size: 13px; font-weight: 500; color: var(--white); }
+
+.map-block {
+  background: var(--charcoal); margin-top: 28px;
+  height: 260px; display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 14px; border: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.map-block::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(-45deg, transparent, transparent 20px, rgba(255,255,255,0.012) 20px, rgba(255,255,255,0.012) 21px);
+}
+.map-pin svg { width: 42px; height: 42px; color: var(--red); position: relative; z-index: 1; }
+.map-addr {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted);
+  position: relative; z-index: 1; text-align: center;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black);
+  border-top: 1px solid var(--border);
+  padding: 60px 60px 36px;
+}
+.footer-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 56px;
+}
+.footer-tagline {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--muted); margin-top: 8px;
+}
+.footer-links { display: flex; gap: 56px; }
+.fcol h4 {
+  font-size: 9px; font-weight: 700; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 18px;
+}
+.fcol ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.fcol ul a {
+  font-size: 13px; color: var(--sub); text-decoration: none; transition: color 0.2s;
+}
+.fcol ul a:hover { color: var(--white); }
+.footer-bottom {
+  border-top: 1px solid var(--border); padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { font-size: 11px; color: var(--muted); }
+.footer-site { font-size: 11px; color: var(--red); text-decoration: none; letter-spacing: 1px; }
+
+/* ── MOBILE ── */
+@media (max-width: 1024px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .sec { padding: 80px 24px; }
+  .hero-content { padding: 0 24px 80px; }
+  .hero-bar { display: none; }
+  .services-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; }
+  .about-visual { min-height: 320px; }
+  .about-content { padding: 60px 32px; }
+  .process-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
+  .process-grid::before { display: none; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px 200px; }
+  .gitem.tall { grid-row: span 1; }
+  .gallery-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .cta-band { flex-direction: column; }
+  .cta-actions { align-items: flex-start; }
+  .contacts-grid { grid-template-columns: 1fr; gap: 48px; }
+  .footer-top { flex-direction: column; gap: 36px; }
+  .footer-links { flex-wrap: wrap; gap: 28px; }
+}
+@media (max-width: 600px) {
+  .hero-h1 { font-size: 60px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  footer { padding: 40px 20px 28px; }
+  .cta-band { padding: 60px 24px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <img src="logo-badge.png" alt="OIL BANK" class="logo-mark">
+    <div class="logo-wordmark">OIL <em>BANK</em></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#about">Студия</a></li>
+    <li><a href="#gallery">Работы</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+    <li><a href="tel:+79821008282" class="nav-book">Записаться</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-scan"></div>
+  <div class="hero-slash"></div>
+
+  <!-- abstract car wireframe -->
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 580 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 200 L20 160 L60 80 L140 30 L440 30 L520 80 L560 160 L560 200 Z" stroke="white" stroke-width="1.5" stroke-dasharray="8 6"/>
+      <path d="M140 30 L140 0 L440 0 L440 30" stroke="white" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+      <circle cx="120" cy="210" r="40" stroke="white" stroke-width="1.5" stroke-dasharray="8 6"/>
+      <circle cx="120" cy="210" r="20" stroke="white" stroke-width="1" opacity="0.4"/>
+      <circle cx="460" cy="210" r="40" stroke="white" stroke-width="1.5" stroke-dasharray="8 6"/>
+      <circle cx="460" cy="210" r="20" stroke="white" stroke-width="1" opacity="0.4"/>
+      <line x1="20" y1="200" x2="560" y2="200" stroke="white" stroke-width="0.5" opacity="0.3"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Детейлинг Студия — Челябинск</div>
+    <h1 class="hero-h1">
+      <span class="ln-red">
+      ВСЁ ДЛЯ ВАШЕГО<br>
+      АВТОМОБИЛЯ<br>
+      <span class="ln-out">В ОДНОМ МЕСТЕ</span>
+    </h1>
+    <p class="hero-sub">Профессиональный детейлинг, защитные покрытия и оклейка плёнкой. Работаем с любыми марками и не терпим компромиссов в качестве.</p>
+    <div class="hero-actions">
+      <a href="tel:+79821008282" class="btn-red">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        Позвонить
+      </a>
+      <a href="#services" class="btn-line">
+        Смотреть услуги
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-bar">
+    <div class="hbar-item">
+      <div class="hbar-num">7+</div>
+      <div class="hbar-lbl">Лет в работе</div>
+    </div>
+    <div class="hbar-item">
+      <div class="hbar-num">Лидеры</div>
+      <div class="hbar-lbl">в Челябинске</div>
+    </div>
+    <div class="hbar-item">
+      <div class="hbar-num">98%</div>
+      <div class="hbar-lbl">Довольных клиентов</div>
+    </div>
+    <div class="hbar-item">
+      <div class="hbar-num">5★</div>
+      <div class="hbar-lbl">Рейтинг студии</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TICKER ── -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-item">Полировка кузова</div>
+    <div class="ticker-item">Керамическое покрытие</div>
+    <div class="ticker-item">Оклейка PPF</div>
+    <div class="ticker-item">Химчистка салона</div>
+    <div class="ticker-item">Антигравийная плёнка</div>
+    <div class="ticker-item">Детейлинг Full</div>
+    <div class="ticker-item">Полировка кузова</div>
+    <div class="ticker-item">Керамическое покрытие</div>
+    <div class="ticker-item">Оклейка PPF</div>
+    <div class="ticker-item">Химчистка салона</div>
+    <div class="ticker-item">Антигравийная плёнка</div>
+    <div class="ticker-item">Детейлинг Full</div>
+  </div>
+</div>
+
+<!-- ── SERVICES ── -->
+<section class="services sec" id="services">
+  <div class="services-head">
+    <div>
+      <div class="sec-eyebrow">Что мы делаем</div>
+      <h2 class="sec-title">Услуги студии</h2>
+    </div>
+    <p class="sec-sub" style="text-align:right; max-width:360px;">Полный спектр услуг по защите и обслуживанию автомобиля — от полировки до полной оклейки</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-num">01</div>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>
+      </div>
+      <div class="svc-name">Полировка кузова</div>
+      <p class="svc-desc">Абразивная и защитная полировка. Устраняем голограммы, царапины и потёртости. Восстанавливаем зеркальный блеск лакокрасочного покрытия.</p>
+      <div class="svc-price">от 8 000 ₽<small>в зависимости от авто</small></div>
+    </div>
+
+    <div class="svc featured">
+      <div class="svc-num">02</div>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div class="svc-name">Керамическое покрытие</div>
+      <p class="svc-desc">Нанокерамика 9H. Защищает ЛКП от химии, УФ-излучения и мелких царапин на срок до 5 лет. Невероятный блеск и гидрофоб.</p>
+      <div class="svc-price">от 25 000 ₽<small>под ключ</small></div>
+    </div>
+
+    <div class="svc">
+      <div class="svc-num">03</div>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h10M7 17h6"/></svg>
+      </div>
+      <div class="svc-name">Оклейка PPF</div>
+      <p class="svc-desc">Прозрачная полиуретановая плёнка. Защищает капот, бамперы и пороги от сколов, царапин и гравия. Самовосстанавливающееся покрытие.</p>
+      <div class="svc-price">от 15 000 ₽<small>зона / полный кузов</small></div>
+    </div>
+
+    <div class="svc">
+      <div class="svc-num">04</div>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h12"/><circle cx="18" cy="17" r="3"/></svg>
+      </div>
+      <div class="svc-name">Химчистка салона</div>
+      <p class="svc-desc">Глубокая чистка сидений, ковров, потолка и пластика. Устранение запахов, пятен и загрязнений паром и профессиональными составами.</p>
+      <div class="svc-price">от 6 000 ₽<small>зависит от класса авто</small></div>
+    </div>
+
+    <div class="svc">
+      <div class="svc-num">05</div>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="svc-name">Антигравийная плёнка</div>
+      <p class="svc-desc">Виниловая или полиуретановая защита порогов и арок от гравия, дорожной химии и механических повреждений. Быстрая поклейка.</p>
+      <div class="svc-price">от 4 000 ₽<small>зона защиты</small></div>
+    </div>
+
+    <div class="svc">
+      <div class="svc-num">06</div>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+      </div>
+      <div class="svc-name">Детейлинг Full</div>
+      <p class="svc-desc">Комплексная подготовка автомобиля: мойка, деконтаминация, полировка, химчистка и нанесение защиты. Шоу-кар состояние за одно посещение.</p>
+      <div class="svc-price">от 45 000 ₽<small>полный комплекс</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<div class="about" id="about">
+  <div class="about-visual">
+    <!-- Сюда подставляется фото: положите файл "about-photo.jpg" рядом с этим html (или пришлите мне фото — я сразу подключу) -->
+    <img src="about-photo.jpg" alt="OIL BANK — кузовной цех и студия детейлинга" class="about-photo">
+    <div class="about-glow"></div>
+    <div class="about-diag"></div>
+    <div class="about-badge">
+      <div class="bn">C 2014</div>
+      <div class="bl">года</div>
+    </div>
+  </div>
+
+  <div class="about-content">
+    <div class="sec-eyebrow">О студии</div>
+    <h2 class="sec-title">OIL BANK<br>ДЕТЕЙЛИНГ</h2>
+    <p class="about-lead">Детейлинг и кузовной цех — это тот же склад расходников, тот же телефон менеджера и тот же подход.</p>
+    <ul class="about-points">
+      <li>Работаем с 2014 года — прямые поставки масел, фильтров и автозапчастей</li>
+      <li>В числе лидеров в Челябинске</li>
+      <li>Свой кузовной цех и студия детейлинга в одном месте</li>
+      <li>Только оригинальные материалы и автозапчасти для иномарок</li>
+      <li>Сертифицированные мастера и склад расходников всегда под рукой</li>
+      <li>Один менеджер, один подход — от запчастей до кузова</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── PROCESS ── -->
+<section class="process sec">
+  <div class="process-head">
+    <div class="sec-eyebrow">Как мы работаем</div>
+    <h2 class="sec-title">4 шага до результата</h2>
+    <p class="sec-sub">Прозрачный процесс без неожиданностей — от записи до выдачи автомобиля</p>
+  </div>
+  <div class="process-grid">
+    <div class="pstep">
+      <div class="pstep-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+      </div>
+      <div class="pstep-title">Запись</div>
+      <p class="pstep-desc">Звоните или пишите — согласуем удобное время и обсудим задачи. Предварительная консультация бесплатна.</p>
+    </div>
+    <div class="pstep">
+      <div class="pstep-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z"/></svg>
+      </div>
+      <div class="pstep-title">Диагностика</div>
+      <p class="pstep-desc">При приёме осматриваем кузов и салон. Фиксируем все дефекты, согласуем объём работ и стоимость — без скрытых доплат.</p>
+    </div>
+    <div class="pstep">
+      <div class="pstep-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/></svg>
+      </div>
+      <div class="pstep-title">Работа</div>
+      <p class="pstep-desc">Выполняем детейлинг профессиональным оборудованием. Используем только сертифицированные материалы ведущих брендов.</p>
+    </div>
+    <div class="pstep">
+      <div class="pstep-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div class="pstep-title">Приёмка</div>
+      <p class="pstep-desc">Совместный осмотр результата. Выдаём гарантийный документ и рекомендации по уходу за покрытием.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section class="gallery sec" id="gallery">
+  <div class="gallery-head">
+    <div>
+      <div class="sec-eyebrow">Портфолио</div>
+      <h2 class="sec-title">Наши работы</h2>
+    </div>
+    <a href="#contacts" class="btn-line">
+      Записаться на детейлинг
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gitem tall gp1">
+      <div class="gitem-inner">
+        <div class="gitem-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+        </div>
+        <span class="gitem-tag">Полировка / Ceramic</span>
+      </div>
+      <div class="gitem-label">
+        <span class="gl-name">BMW 7 Series</span>
+        <span class="gl-srv">Керамика Pro</span>
+      </div>
+    </div>
+
+    <div class="gitem gp2">
+      <div class="gitem-inner">
+        <div class="gitem-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10v10H7z"/></svg>
+        </div>
+        <span class="gitem-tag">PPF Film</span>
+      </div>
+      <div class="gitem-label">
+        <span class="gl-name">Mercedes GLE</span>
+        <span class="gl-srv">Оклейка PPF</span>
+      </div>
+    </div>
+
+    <div class="gitem gp3">
+      <div class="gitem-inner">
+        <div class="gitem-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l4 4"/></svg>
+        </div>
+        <span class="gitem-tag">Interior</span>
+      </div>
+      <div class="gitem-label">
+        <span class="gl-name">Porsche Cayenne</span>
+        <span class="gl-srv">Химчистка</span>
+      </div>
+    </div>
+
+    <div class="gitem gp4">
+      <div class="gitem-inner">
+        <div class="gitem-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636"/></svg>
+        </div>
+        <span class="gitem-tag">Polish</span>
+      </div>
+      <div class="gitem-label">
+        <span class="gl-name">Audi RS6</span>
+        <span class="gl-srv">Полировка</span>
+      </div>
+    </div>
+
+    <div class="gitem gp5">
+      <div class="gitem-inner">
+        <div class="gitem-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <span class="gitem-tag">Full Detail</span>
+      </div>
+      <div class="gitem-label">
+        <span class="gl-name">Toyota Land Cruiser</span>
+        <span class="gl-srv">Детейлинг Full</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA BAND ── -->
+<div class="cta-band">
+  <div class="cta-text">
+    <h2 class="cta-title">Запишите авто<br>прямо сейчас</h2>
+    <p>Работаем по предварительной записи. Позвоните нам — согласуем удобное время и стоимость без лишней волокиты.</p>
+  </div>
+  <div class="cta-actions">
+    <a href="tel:+79821008282" class="cta-phone">+7 (982) 100-82-82</a>
+    <a href="tel:+79821008282" class="btn-white">Позвонить сейчас</a>
+    <a href="mailto:oilbank74@yandex.ru" class="btn-outline-white">oilbank74@yandex.ru</a>
+  </div>
+</div>
+
+<!-- ── CONTACTS ── -->
+<section class="contacts sec" id="contacts">
+  <div class="sec-eyebrow">Контакты</div>
+  <h2 class="sec-title">Найдите нас</h2>
+
+  <div class="contacts-grid">
+    <div>
+      <div class="cgroup">
+        <div class="cgroup-lbl">Адрес</div>
+        <a href="https://maps.yandex.ru/?text=Челябинск+Доватора+1г+к1" target="_blank" class="cgroup-val">г. Челябинск,<br>Тракторозаводский рынок</a>
+      </div>
+      <div class="cgroup">
+        <div class="cgroup-lbl">Телефон</div>
+        <a href="tel:+79821008282" class="cgroup-val">+7 (982) 100-82-82</a>
+      </div>
+      <div class="cgroup">
+        <div class="cgroup-lbl">Email</div>
+        <a href="mailto:oilbank74@yandex.ru" class="cgroup-val">oilbank74@yandex.ru</a>
+      </div>
+      <div class="cgroup">
+        <div class="cgroup-lbl">Сайт</div>
+        <a href="https://oil-bank74.ru" target="_blank" class="cgroup-val">oil-bank74.ru</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="cgroup-lbl" style="font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">График работы</div>
+      <div class="sched">
+        <div class="sched-row">
+          <span class="sched-day">Пн – Пт</span>
+          <span class="sched-time">10:00 – 20:00</span>
+        </div>
+        <div class="sched-row">
+          <span class="sched-day">Сб - Вс</span>
+          <span class="sched-time">10:00 – 20:00</span>
+        </div>
+        
+      </div>
+
+      <div class="map-block">
+        <div class="map-frame" style="margin-top:28px;">
+          <div class="map-frame" style="margin-top:28px;">
+          <a class="dg-widget-link" href="http://2gis.ru/chelyabinsk/firm/70000001047878276/center/61.456786,55.165104/zoom/16?utm_medium=widget-source&utm_campaign=firmsonmap&utm_source=bigMap">Посмотреть на карте Челябинска</a><div class="dg-widget-link"><a href="http://2gis.ru/chelyabinsk/firm/70000001047878276/photos/70000001047878276/center/61.456786,55.165104/zoom/17?utm_medium=widget-source&utm_campaign=firmsonmap&utm_source=photos">Фотографии компании</a></div><div class="dg-widget-link"><a href="http://2gis.ru/chelyabinsk/center/61.456786,55.165104/zoom/16/routeTab/rsType/bus/to/61.456786,55.165104╎Wash pro detailing?utm_medium=widget-source&utm_campaign=firmsonmap&utm_source=route">Найти проезд до Wash pro detailing</a></div><script charset="utf-8" src="https://widgets.2gis.com/js/DGWidgetLoader.js"></script><script charset="utf-8">new DGWidgetLoader({"width":640,"height":600,"borderColor":"#a3a3a3","pos":{"lat":55.165104,"lon":61.456786,"zoom":16},"opt":{"city":"chelyabinsk"},"org":[{"id":"70000001047878276"}]});</script><noscript style="color:#c00;font-size:16px;font-weight:bold;">Виджет карты использует JavaScript. Включите его в настройках вашего браузера.</noscript>
+        </div>
+        <p class="map-addr">Тракторозаводский рынок, Челябинск</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div style="display:flex;align-items:center;gap:0;text-decoration:none;">
+        <img src="logo-badge.png" alt="OIL BANK" class="logo-mark" style="width:52px;height:52px;">
+        <div class="logo-wordmark" style="font-size:30px;">OIL <em>BANK</em></div>
+      </div>
+      <div class="footer-tagline">ВСЁ ДЛЯ ВАШЕГО АВТОМОБИЛЯ В ОДНОМ МЕСТЕ</div>
+    </div>
+    <div class="footer-links">
+      <div class="fcol">
+        <h4>Услуги</h4>
+        <ul>
+          <li><a href="#services">Полировка кузова</a></li>
+          <li><a href="#services">Керамическое покрытие</a></li>
+          <li><a href="#services">Оклейка PPF</a></li>
+          <li><a href="#services">Химчистка салона</a></li>
+          <li><a href="#services">Антигравий</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Студия</h4>
+        <ul>
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#gallery">Портфолио</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="tel:+79821008282">+7 (982) 100-82-82</a></li>
+          <li><a href="mailto:oilbank74@yandex.ru">oilbank74@yandex.ru</a></li>
+          <li><a href="#">г. Челябинск, Тракторозаводский рынок</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 OIL BANK Детейлинг. Все права защищены.</p>
+    <a href="https://oil-bank74.ru" target="_blank" class="footer-site">oil-bank74.ru</a>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// Scroll-in animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.svc, .pstep, .cgroup, .gitem').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(28px)';
+  el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
